@@ -43,5 +43,3 @@ Os metacaracteres são os elementos que tornam o regex tão poderoso. Eles permi
 - `abc$`: Corresponde a "abc" apenas se estiver no final da string.
 - `\d+`: Corresponde a um ou mais dígitos (ex.: "123", "4567").
 - `\s+`: Corresponde a um ou mais espaços em branco (ex.: " ", "\t").
-
-No próximo capítulo, veremos como aplicar esses conceitos em diferentes linguagens.

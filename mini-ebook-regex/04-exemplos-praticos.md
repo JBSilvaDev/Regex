@@ -234,4 +234,86 @@ resultado = re.findall(padrao, texto)
 print(resultado)  # Saída: ['330 ml', '0,5 litros', '750ml', 'garrafa de 1,5 litros']
 ```
 
-No próximo capítulo, abordaremos boas práticas ao trabalhar com regex.
+## Outros Exemplos Práticos
+
+### 1. Validando Números de Telefone
+Padrão: `\d{3}-\d{3}-\d{4}`
+Descrição: Isso valida números de telefone no formato "123-456-7890". Você pode garantir que os números estejam corretamente formatados.
+```python
+import re
+telefone = "123-456-7890"
+if re.match(r"^\d{3}-\d{3}-\d{4}$", telefone):
+    print("Número de telefone válido")
+else:
+    print("Número de telefone inválido")
+```
+
+### 2. Verificando Nomes em Maiúsculas
+Padrão: `[A-Z][a-z]*`
+Descrição: Isso encontra nomes que começam com uma letra maiúscula, seguida de letras minúsculas, como "João" ou "Maria".
+```python
+import re
+nomes = "João Maria pedro Ana"
+resultado = re.findall(r"[A-Z][a-z]*", nomes)
+print(resultado) # Saída: ['João', 'Maria', 'Ana']
+```
+
+### 3. Separando Palavras
+Padrão: `\w+`
+Descrição: Essa regex divide o texto em palavras. Útil para análise de texto ou contagem de palavras.
+```python
+import re
+texto = "Esta é uma frase de exemplo."
+palavras = re.findall(r"\w+", texto)
+print(palavras) # Saída: ['Esta', 'é', 'uma', 'frase', 'de', 'exemplo']
+```
+
+### 4. Encontrando Datas
+Padrão: `\d{2}/\d{2}/\d{4}`
+Descrição: Localiza datas em formato "dd/mm/aaaa". Isso pode ser usado para extrair datas de um texto.
+```python
+import re
+texto = "Hoje é 13/01/2026 e amanhã será 14/01/2026."
+datas = re.findall(r"\d{2}/\d{2}/\d{4}", texto)
+print(datas) # Saída: ['13/01/2026', '14/01/2026']
+```
+
+### 5. Removendo Espaços em Branco Extras
+Padrão: `\s+`
+Descrição: Remove espaços extras em um texto. Isso ajuda a limpar formatação inconsistente.
+```python
+import re
+texto = "Texto   com  espaços   extras."
+texto_limpo = re.sub(r"\s+", " ", texto).strip()
+print(texto_limpo) # Saída: 'Texto com espaços extras.'
+```
+
+### 6. Capturando Hashtags
+Padrão: `#(\w+)`
+Descrição: Captura hashtags de redes sociais, como "#viagem" ou "#comida".
+```python
+import re
+texto = "Adoro #programacao e #inteligenciaartificial."
+hashtags = re.findall(r"#(\w+)", texto)
+print(hashtags) # Saída: ['programacao', 'inteligenciaartificial']
+```
+
+### 7. Encontrando CEPs
+Padrão: `\d{5}-\d{3}|\d{8}`
+Descrição: Localiza CEPs em formato "12345-678" ou "12345678". Útil para extrair informações de endereço.
+```python
+import re
+texto = "Meu CEP é 12345-678, e o do trabalho é 98765432."
+ceps = re.findall(r"\d{5}-\d{3}|\d{8}", texto)
+print(ceps) # Saída: ['12345-678', '98765432']
+```
+
+### 8. Correspondência de Cores em HTML
+Padrão: `#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})`
+Descrição: Encontra códigos de cores hexadecimais em HTML, como "#FF5733" ou "#A0B".
+```python
+import re
+texto = "Cores: #FF5733, #FFF, #0A192F."
+cores = re.findall(r"#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})", texto)
+print(cores) # Saída: ['FF5733', 'FFF', '0A192F']
+```

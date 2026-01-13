@@ -50,5 +50,3 @@ Substitui ocorrências do padrão por outra string:
 texto = re.sub(r"\d+", "XX", "Idades: 29, 35 e 42")
 print(texto)  # Saída: Idades: XX, XX e XX
 ```
-
-No próximo capítulo, exploraremos exemplos práticos em outras linguagens.
